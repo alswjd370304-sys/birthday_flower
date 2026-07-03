@@ -1,0 +1,65 @@
+/* index.css */
+/* 시작 레이아웃 요소 가운데 배치하는 법 */
+/* 1. text-ailgn */
+/* 2. margin */
+/* 3. flex */
+body {
+    /* display: flex; justify-content: center; */
+    /* text-align: center; */
+    /* text-ailgn은 인라인인 자식, 자손에만 적용 */
+}
+main {
+    /* display: inline-block; */
+    margin: 0 auto;
+    background-image: url(../images/bg.jpg);
+    width: 402px; min-height:874px; /* 최소제한 높이 874 */
+    background-size: 100% auto; /* w h (px or %) */
+    background-position: center;  /* x y (px or % or 방향) */
+}
+
+main .title {
+    text-align: center;
+    padding-top: 150px;
+    margin-bottom: 198px;
+}
+main .title p {
+    font-size: 0.75em;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+main .title h1 {
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+main .contents {
+    display: flex;
+    /* 플렉스를 설정한 부모의 자식이 인라인일 경우, 자식이 자동으로 블록으로 인식됨 */
+    flex-flow: column nowrap;
+    /* 메인축-수직, nowrap */
+    align-items: center;
+    /* 메인축 반대 교차축이 1줄일 때 */
+    gap: 6px;
+    /* 플렉스를 설정 시 자식사이 간격(자식에 주는 margin과 효과동일) */
+}
+main .contents * {
+    width: 300px; height: 42px;
+    border-radius: 9px;
+    letter-spacing: -0.02em;
+}
+main .contents #user_birthday { /* input태그 입력 전 상태 */
+    border: 1px solid #000;
+    text-align: center;
+    font-size: 0.875em;
+    color:#000 /* 사용자가 입력 했을 때 글자색상 */
+}
+/* input태그의 placeholder의 안내문 전용 선택자 글자 색상 */
+main .contents #user_birthday::placeholder {color:rgba(0, 0, 0, 0.5);}
+/* input태그가 활성화 되었을 때(커서가 들어오고 입력하는 상황) */
+main .contents #user_birthday:focus {border-color: #F2AFAF;}
+
+main .contents #birthdat_result_btn {
+    font-weight: 600;
+    background-color: #504848;
+    color: #fff;
+}
